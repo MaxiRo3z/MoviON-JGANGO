@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}MovieON - Inicio{% endblock %}
+
+{% block custom_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/indpeli.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="movie-details-container" style="background-image: url('{{ detalles_pelicula.url_backdrop }}');">
+    <div class="movie-header">
+        <div class="poster">
+            <img src="{{ detalles_pelicula.url_poster or '/static/img/default-poster.jpg' }}" alt="Poster de la película">
+        </div>
+        <div class="movie-info">
+            <h1>{{ detalles_pelicula.titulo_pelicula }}</h1> <!-- Cambiar a titulo_pelicula -->
+            <div class="sub-info">
+                <span>Fecha de estreno: {{ detalles_pelicula.fecha_estreno }}</span>
+                <span class="classification">{{ detalles_pelicula.clasificacion }}</span>
+            </div>
+            <div class="user-rating">
+                <div class="rating-circle">{{ detalles_pelicula.puntuacion_usuario }}</div> <!-- Cambiar a puntuacion_usuario -->
+                <button class="vibe-btn">Califica esta película</button>
+            </div>
+            <div class="movie-actions">
+                <button class="action-btn">Me gusta</button>
+                <button class="action-btn">Guardar</button>
+                {% if detalles_pelicula.trailer_url %}
+                    <a href="#trailer-container">
+                        <button class="trailer-btn" onclick="mostrarTrailer()">Ver Tráiler</button>
+                    </a>
+                {% else %}
+                    <button class="trailer-btn" disabled>Tráiler no disponible</button>
+                {% endif %}
+            </div>
+            <div class="movie-overview">
+                <h2>Vista General</h2>
+                <p>{{ detalles_pelicula.resumen_pelicula }}</p> <!-- Cambiar a resumen_pelicula -->
+            </div>
+            <div class="streaming-platforms">
+                <h2>Disponible en:</h2>
+                <div class="platform-logos">
+                    {% for plataforma in detalles_pelicula.plataformas %}
+                        <img src="{{ plataforma.logo_url }}" alt="{{ plataforma.nombre }}" class="platform-logo">
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="crew">
+                <p><strong>Director:</strong> {{ detalles_pelicula.director }}</p>
+                <p><strong>Guionista:</strong> {{ detalles_pelicula.guionista }}</p>
+                <!-- Agrega más detalles del equipo aquí -->
+            </div>
+        </div>
+    </div>
+</div>
+{% if detalles_pelicula.trailer_url %}
+    <div id="trailer-container">
+        <h2>Tráiler</h2>
+        <iframe id="trailer-iframe" src="{{ detalles_pelicula.trailer_url }}" width="100%" height="450" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+{% else %}
+    <div id="trailer-container">
+        <h2>Tráiler</h2>
+        <div class="no-trailer-message">
+            <p>Tráiler no disponible</p>
+        </div>
+    </div>
+{% endif %}
+
+    <!-- Formulario para agregar un comentario -->
+    <form method="POST">
+        <textarea name="comentario" placeholder="Escribe un comentario..." required></textarea>
+        <button type="submit">Enviar comentario</button>
+    </form>
+    
+    <!-- Mostrar los comentarios existentes -->
+    <div class="comments-section">
+        <h3>Comentarios:</h3>
+        {% for comment in comments %}
+            <div class="comment">
+                <p>{{ comment.content }}</p>
+                <span>{{ comment.created_at }}</span>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

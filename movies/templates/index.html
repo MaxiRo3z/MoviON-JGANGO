@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}MovieON - Inicio{% endblock %}
+
+{% block content %}
+    <div class="carrousel_title">
+        <h2>peliculas</h2>
+    </div>
+    <div class="carrousel">
+        <h2>Estrenos</h2>
+        <div class="carrousel_list" id="carrousel_list">
+            <button class="carrusel-arrow carrusel-prev" id="button-prev" data-button="button-prev"
+                onclick="app.processingButton(event)">
+                <img src="../../static/img/flecha-izquierda.png" alt=""><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M512 256A256 256 0 1 0 0 256a256 256 0 1 0 512 0zM215 127c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-71 71L392 232c13.3 0 24 10.7 24 24s-10.7 24-24 24l-214.1 0 71 71c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L103 273c-9.4-9.4-9.4-24.6 0-33.9L215 127z"/></svg>
+            </button>
+
+            <div class="carrusel-track" id="track">
+                {% for estreno in estrenos %}
+                    <div class="carrusel">  
+                        <div>
+                            <a href="{{ url_for('main.movie', movie_id= estreno['id']) }}">
+                                <picture>
+                                    <img src="{{ estreno.poster_url }}" alt="Póster de {{ estreno.title }}">
+                                </picture>
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <button class="carrusel-arrow carrusel-next" id="button-next" data-button="button-next"
+                onclick="app.processingButton(event)">
+                <img src="../../static/img/flecha-derecha.png" alt=""><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM297 385c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l71-71L120 280c-13.3 0-24-10.7-24-24s10.7-24 24-24l214.1 0-71-71c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L409 239c9.4 9.4 9.4 24.6 0 33.9L297 385z"/></svg>
+            </button>
+        </div>
+    </div>
+    <div class="carrousel">
+        <h2>Populares</h2>
+        <div class="carrousel_list" id="carrousel_list">
+            <button class="carrusel-arrow carrusel-prev" id="button-prev" data-button="button-prev"
+                onclick="app.processingButton(event)">
+                <img src="../../static/img/flecha-izquierda.png" alt=""><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M512 256A256 256 0 1 0 0 256a256 256 0 1 0 512 0zM215 127c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-71 71L392 232c13.3 0 24 10.7 24 24s-10.7 24-24 24l-214.1 0 71 71c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L103 273c-9.4-9.4-9.4-24.6 0-33.9L215 127z"/></svg>
+            </button>
+
+            <div class="carrusel-track" id="track">
+                {% for pelicula in peliculas %}
+                    <div class="carrusel">  
+                        <div>
+                            <a href="{{ url_for('main.movie', movie_id= pelicula['id']) }}">
+                                <picture>
+                                    <img src="{{ pelicula.url_poster  }}" alt="Póster de {{ pelicula.title }}">
+                                </picture>
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <button class="carrusel-arrow carrusel-next" id="button-next" data-button="button-next"
+                onclick="app.processingButton(event)">
+                <img src="../../static/img/flecha-derecha.png" alt=""><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM297 385c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l71-71L120 280c-13.3 0-24-10.7-24-24s10.7-24 24-24l214.1 0-71-71c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L409 239c9.4 9.4 9.4 24.6 0 33.9L297 385z"/></svg>
+            </button>
+        </div>
+    </div>
+    <div class="carrousel_title">
+        <h2>Series</h2>
+    </div>
+    <div class="carrousel">
+        <h2>Estrenos</h2>
+        <div class="carrousel_list" id="carrousel_list">
+            <button class="carrusel-arrow carrusel-prev" id="button-prev" data-button="button-prev"
+                onclick="app.processingButton(event)">
+                <img src="../../static/img/flecha-izquierda.png" alt=""><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M512 256A256 256 0 1 0 0 256a256 256 0 1 0 512 0zM215 127c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-71 71L392 232c13.3 0 24 10.7 24 24s-10.7 24-24 24l-214.1 0 71 71c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L103 273c-9.4-9.4-9.4-24.6 0-33.9L215 127z"/></svg>
+            </button>
+    
+            <div class="carrusel-track" id="track">
+                {% for serie in series %}
+                    <div class="carrusel">  
+                        <div>
+                            <a href="{{ url_for('main.serie', serie_id=serie['id']) }}">
+                                <picture>
+                                    <img src="{{ serie.poster_url }}" alt="Póster de {{ serie.title }}">
+                                </picture>
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+    
+            <button class="carrusel-arrow carrusel-next" id="button-next" data-button="button-next"
+                onclick="app.processingButton(event)">
+                <img src="../../static/img/flecha-derecha.png" alt=""><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM297 385c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l71-71L120 280c-13.3 0-24-10.7-24-24s10.7-24 24-24l214.1 0-71-71c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L409 239c9.4 9.4 9.4 24.6 0 33.9L297 385z"/></svg>
+            </button>
+        </div>
+    </div>
+    <div class="carrousel">
+        <h2>Mejor Valoradas</h2>
+        <div class="carrousel_list" id="carrousel_list">
+            <button class="carrusel-arrow carrusel-prev" id="button-prev" data-button="button-prev"
+                onclick="app.processingButton(event)">
+                <img src="../../static/img/flecha-izquierda.png" alt=""><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M512 256A256 256 0 1 0 0 256a256 256 0 1 0 512 0zM215 127c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-71 71L392 232c13.3 0 24 10.7 24 24s-10.7 24-24 24l-214.1 0 71 71c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L103 273c-9.4-9.4-9.4-24.6 0-33.9L215 127z"/></svg>
+            </button>
+    
+            <div class="carrusel-track" id="track">
+                {% for serie in seriesp %}
+                    <div class="carrusel">  
+                        <div>
+                            <a href="{{ url_for('main.serie', serie_id=serie['id']) }}">
+                                <picture>
+                                    <img src="{{ serie.poster_url }}" alt="Póster de {{ serie.title }}">
+                                </picture>
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+    
+            <button class="carrusel-arrow carrusel-next" id="button-next" data-button="button-next"
+                onclick="app.processingButton(event)">
+                <img src="../../static/img/flecha-derecha.png" alt=""><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM297 385c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l71-71L120 280c-13.3 0-24-10.7-24-24s10.7-24 24-24l214.1 0-71-71c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L409 239c9.4 9.4 9.4 24.6 0 33.9L297 385z"/></svg>
+            </button>
+        </div>
+    </div>
+{% endblock %}
